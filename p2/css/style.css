@@ -1,0 +1,212 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary-color: #10b981;
+    --accent-color: #f59e0b;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-light: #64748b;
+    --border-color: #e2e8f0;
+    --danger-color: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Header & Nav */
+.main-header {
+    background: var(--card-bg);
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.logo .highlight {
+    color: var(--primary-color);
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-light);
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--primary-color);
+}
+
+/* App Container Sections */
+.app-section {
+    display: none;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.app-section.active {
+    display: block;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rem 0;
+    gap: 2rem;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    max-width: 600px;
+}
+
+.geometric-bg-icon {
+    font-size: 12rem;
+    color: #e0e7ff;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.3s, transform 0.2s;
+    text-decoration: none;
+}
+
+.btn-primary { background: var(--primary-color); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-accent { background: var(--accent-color); color: white; }
+.btn-large { padding: 1rem 2rem; font-size: 1.1rem; }
+.btn:disabled { background: var(--border-color); cursor: not-allowed; }
+
+/* Cards & Grids */
+.features-grid, .modules-grid, .results-grid, .results-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.feature-card, .module-card, .results-card, .details-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.module-card { cursor: pointer; }
+.module-card:hover { transform: translateY(-5px); border-color: var(--primary-color); }
+
+.module-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+.icon-algebra { background: #fee2e2; color: #ef4444; }
+.icon-vectores { background: #e0e7ff; color: #4f46e5; }
+.icon-funciones { background: #dcfce7; color: #10b981; }
+.icon-geometria { background: #fef3c7; color: #f59e0b; }
+
+/* Quiz & Forms */
+.form-container {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;}
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500;}
+.form-group input, .form-group select {
+    width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem;
+}
+
+.quiz-container { background: var(--card-bg); padding: 3rem; border-radius: 1rem; border: 1px solid var(--border-color); }
+.quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.progress-bar-container { background: var(--border-color); height: 10px; border-radius: 5px; margin-bottom: 2rem; overflow: hidden; }
+.progress-bar { background: var(--primary-color); height: 100%; transition: width 0.4s; }
+
+.options-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+.option-btn {
+    padding: 1rem; border: 2px solid var(--border-color); border-radius: 0.5rem; background: var(--card-bg);
+    text-align: left; cursor: pointer; font-size: 1rem; transition: all 0.2s;
+}
+.option-btn:hover { border-color: var(--primary-color); background: #f8fafc; }
+.option-btn.selected { border-color: var(--primary-color); background: #eef2ff; font-weight: 600; }
+
+/* Results */
+.score-circle {
+    width: 120px; height: 120px; border-radius: 50%; border: 8px solid var(--secondary-color);
+    display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; margin: 1.5rem auto;
+}
+.chart-box { min-height: 300px; }
+
+/* Lab Design */
+.lab-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-top: 1.5rem; }
+.lab-controls { background: var(--card-bg); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--border-color); }
+.lab-canvas-container { background: #0f172a; border-radius: 1rem; min-height: 400px; display: flex; justify-content: center; align-items: center; position: relative;}
+.control-group { margin-bottom: 1.2rem; }
+.control-group label { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 0.3rem;}
+.control-group input[type="range"] { width: 100%; }
+
+/* Teacher Dashboard */
+.stats-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+.stat-box { background: var(--card-bg); padding: 1.5rem; text-align: center; border-radius: 0.5rem; border: 1px solid var(--border-color); }
+.stat-box h3 { font-size: 2rem; color: var(--primary-color); }
+.table-container { background: var(--card-bg); border-radius: 0.5rem; overflow-x: auto; border: 1px solid var(--border-color); }
+.teacher-table { width: 100%; border-collapse: collapse; text-align: left; }
+.teacher-table th, .teacher-table td { padding: 1rem; border-bottom: 1px solid var(--border-color); }
+.teacher-table th { background: #f1f5f9; }
+
+.main-footer { text-align: center; padding: 2rem; color: var(--text-light); border-top: 1px solid var(--border-color); margin-top: 4rem; }

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathVision - Plataforma Inteligente de Diagnóstico Matemático</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">
+                <i class="fa-solid fa-graduation-cap"></i> <span>Math<span class="highlight">Vision</span></span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" onclick="navigateTo('home')" class="nav-link active"><i class="fa-solid fa-house"></i> Inicio</a>
+                <a href="#" onclick="navigateTo('modules')" class="nav-link"><i class="fa-solid fa-cubes"></i> Módulos</a>
+                <a href="#" onclick="navigateTo('docente')" class="nav-link"><i class="fa-solid fa-chalkboard-user"></i> Panel Docente</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app-container">
+
+        <section id="sec-home" class="app-section active">
+            <div class="hero">
+                <div class="hero-text">
+                    <h1>Diagnóstico Inteligente y Refuerzo Matemático</h1>
+                    <p>Evalúa tus competencias matemáticas con contextos reales y potencia tu aprendizaje a través de nuestros laboratorios interactivos en tiempo real.</p>
+                    <button class="btn btn-primary btn-large" onclick="navigateTo('modules')">
+                        Comenzar Ahora <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <i class="fa-solid fa-chart-pie geometric-bg-icon"></i>
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <div class="info-section">
+                <div class="badge">El Problema</div>
+                <h2>La Necesidad Pedagógica</h2>
+                <p class="section-desc">En la educación secundaria, la falta de herramientas diagnósticas con retroalimentación inmediata impide que los docentes detecten a tiempo los vacíos de aprendizaje, provocando que los estudiantes arrastren dificultades en temas clave.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-bolt feature-icon"></i>
+                        <h3>Retroalimentación Inmediata</h3>
+                        <p>Resultados al instante con análisis detallado de fortalezas y debilidades por cada competencia.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-flask feature-icon"></i>
+                        <h3>Laboratorio Interactivo</h3>
+                        <p>Simuladores gráficos para experimentar conceptos matemáticos visualmente.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-route feature-icon"></i>
+                        <h3>Rutas Personalizadas</h3>
+                        <p>Recomendaciones automáticas basadas en el desempeño real detectado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-modules" class="app-section">
+            <div class="section-header">
+                <h2>Módulos de Aprendizaje</h2>
+                <p>Selecciona la competencia matemática que deseas diagnosticar y fortalecer.</p>
+            </div>
+
+            <div id="student-register-box" class="form-container">
+                <h3><i class="fa-solid fa-user-check"></i> Registro del Estudiante</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="student-name">Nombre Completo:</label>
+                        <input type="text" id="student-name" placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="student-grade">Grado de Secundaria:</label>
+                        <select id="student-grade">
+                            <option value="3">3° de Secundaria</option>
+                            <option value="4">4° de Secundaria</option>
+                            <option value="5">5° de Secundaria</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modules-grid">
+                <div class="module-card" onclick="selectModule('algebra')">
+                    <div class="module-icon icon-algebra"><i class="fa-solid fa-calculator"></i></div>
+                    <h3>Álgebra</h3>
+                    <p>Ecuaciones cuadráticas, inecuaciones y sistemas lineales aplicados.</p>
+                    <span class="btn-action">Entrar <i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+                <div class="module-card" onclick="selectModule('vectores')">
+                    <div class="module-icon icon-vectores"><i class="fa-solid fa-arrows-up-down-left-right"></i></div>
+                    <h3>Vectores</h3>
+                    <p>Magnitud, dirección, componentes y operaciones en el plano tridimensional y bidimensional.</p>
+                    <span class="btn-action">Entrar <i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+                <div class="module-card" onclick="selectModule('funciones')">
+                    <div class="module-icon icon-funciones"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Funciones</h3>
+                    <p>Dominio, rango y modelado lineal, cuadrático y exponencial.</p>
+                    <span class="btn-action">Entrar <i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+                <div class="module-card" onclick="selectModule('geometria')">
+                    <div class="module-icon icon-geometria"><i class="fa-solid fa-shapes"></i></div>
+                    <h3>Geometría Analítica</h3>
+                    <p>Análisis geométrico y propiedades de la Elipse, Parábola y Circunferencia.</p>
+                    <span class="btn-action">Entrar <i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-diagnostico" class="app-section">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div>
+                        <span id="quiz-module-title" class="badge">Módulo</span>
+                        <h2 id="quiz-question-title">Pregunta N°</h2>
+                    </div>
+                    <div class="quiz-timer" id="quiz-timer-box">
+                        <i class="fa-solid fa-clock"></i> <span id="timer-display">00:00</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div id="quiz-progress" class="progress-bar" style="width: 10%;"></div>
+                </div>
+
+                <div class="question-body">
+                    <p id="question-text" class="question-text">Cargando contexto de la pregunta...</p>
+                    <div id="question-math-render" class="math-render"></div>
+                    
+                    <div class="options-grid" id="options-container">
+                        </div>
+                </div>
+
+                <div class="quiz-footer">
+                    <button id="btn-next-question" class="btn btn-primary" onclick="nextQuestion()" disabled>
+                        Siguiente <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-resultados" class="app-section">
+            <div class="section-header">
+                <h2>Reporte de Diagnóstico</h2>
+                <p>Análisis detallado de tu desempeño actual.</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="results-card score-summary">
+                    <h3>Resultado General</h3>
+                    <div class="score-circle">
+                        <span id="res-score">0/10</span>
+                    </div>
+                    <h4 id="res-level">Nivel: Cargando...</h4>
+                    <p id="student-meta-res" class="student-meta"></p>
+                </div>
+
+                <div class="results-card chart-box">
+                    <h3>Análisis de Competencias</h3>
+                    <canvas id="resultsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="results-details-grid">
+                <div class="details-card strengths">
+                    <h3><i class="fa-solid fa-circle-check"></i> Fortalezas Detectadas</h3>
+                    <ul id="list-strengths"></ul>
+                </div>
+                <div class="details-card weaknesses">
+                    <h3><i class="fa-solid fa-circle-xmark"></i> Oportunidades de Mejora</h3>
+                    <ul id="list-weaknesses"></ul>
+                </div>
+            </div>
+
+            <div class="recommendations-box">
+                <h3><i class="fa-solid fa-lightbulb"></i> Recomendaciones Pedagógicas</h3>
+                <p id="recommendations-text"></p>
+                <div class="center-box">
+                    <button id="btn-go-lab" class="btn btn-accent btn-large">
+                        <i class="fa-solid fa-flask"></i> Ir al Laboratorio de Refuerzo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-laboratorio" class="app-section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-flask"></i> Laboratorio Matemático Interactivo</h2>
+                <p>Modifica las variables en tiempo real y experimenta el comportamiento geométrico y funcional.</p>
+            </div>
+
+            <div class="lab-interface" id="lab-dynamic-container">
+                </div>
+        </section>
+
+        <section id="sec-docente" class="app-section">
+            <div class="section-header">
+                <h2>Panel de Control del Docente</h2>
+                <p>Consola de supervisión y analítica del grupo de estudiantes (Datos de simulación pedagógica).</p>
+            </div>
+
+            <div class="teacher-dashboard">
+                <div class="stats-summary-grid">
+                    <div class="stat-box"><h3>84%</h3><p>Participación</p></div>
+                    <div class="stat-box"><h3>13.4</h3><p>Promedio General</p></div>
+                    <div class="stat-box"><h3>En Proceso</h3><p>Estado Predominante</p></div>
+                </div>
+
+                <div class="table-container">
+                    <table class="teacher-table">
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Grado</th>
+                                <th>Módulo</th>
+                                <th>Puntaje</th>
+                                <th>Nivel Alcanzado</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 MathVision. Desarrollado con enfoque de Ingeniería de Software para la Innovación Educativa.</p>
+    </footer>
+
+    
+    <script src="js/preguntas.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/diagnostico.js"></script>
+    <script src="js/resultados.js"></script>
+    <script src="js/laboratorio.js"></script>
+    <script src="js/docente.js"></script> </body>
+</html>
+</body>
+</html>
